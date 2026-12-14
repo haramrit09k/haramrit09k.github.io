@@ -2,27 +2,27 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './App.css';
 
 const impact = [
-  { value: '~2.5K', label: 'MongoDB clusters on the DBaaS platform', caseId: '01' },
-  { value: '1.4 GB → 470 MB', label: 'peak JVM heap in metadata ingestion', caseId: '02' },
-  { value: '67%', label: 'faster builds, from a new automated regression suite', caseId: '05' },
+  { value: 'Read-only', label: 'MongoDB diagnostics in internal validation', caseId: '01' },
+  { value: 'Java', label: 'Memory profiling for large ingestion jobs', caseId: '02' },
+  { value: 'Nightly', label: 'Playwright regression checks for core workflows', caseId: '05' },
 ];
 
 const caseStudies = [
   {
-    id: '01', label: 'Production GenAI',
+    id: '01', label: 'Internal AI prototype',
     title: 'LLM-assisted MongoDB diagnostics.',
-    summary: 'Built a diagnostics tool at Citi that turns plain-English questions into targeted MongoDB checks, using an internal AI framework and an API layer built for Mongo.',
-    outcome: 'Shipped read-only diagnostics and grounded guidance',
+    summary: 'Built a read-only LLM diagnostics agent that turns plain-English reports into targeted MongoDB checks and recommendations. It is in internal validation and is not deployed.',
+    outcome: 'Read-only diagnostics in internal validation',
     stack: ['LLM orchestration', 'MCP', 'Apigee', 'MongoDB DBaaS'],
-    detail: 'I considered adding a one-click "fix it" button, but kept the tool read-only since it touches live production data and AI output isn’t always predictable. The platform it runs on supports about 2,500 database clusters, 600 daily users, and 7,000–8,000 API calls a day.',
+    detail: 'I kept the agent read-only. It gathers evidence for an engineer to review but does not apply changes.',
   },
   {
     id: '02', label: 'Java performance',
-    title: 'Reduced memory use in high-volume ingestion.',
-    summary: 'Redesigned how the system ingests metadata — about 49K records with 150+ fields each.',
-    outcome: 'Peak heap: ~1.4 GB → 470 MB',
-    stack: ['Java', 'Streaming', 'Large-payload processing'],
-    detail: 'Switched to a streaming approach instead of loading everything into memory at once, cutting peak memory use dramatically.',
+    title: 'Troubleshot memory use in high-volume ingestion.',
+    summary: 'Investigated why a Java ingestion job restarted on OpenShift even though it ran locally.',
+    outcome: 'Traced the restarts to buffering the full response',
+    stack: ['Java', 'OpenShift', 'Memory profiling'],
+    detail: 'Buffering the full response exceeded the pod’s memory limit. A higher limit was a temporary mitigation; streaming is a separate follow-up.',
   },
   {
     id: '03', label: 'Enterprise automation',
@@ -46,7 +46,7 @@ const caseStudies = [
     summary: 'Before this, developers manually tested even core operations before every release. I built a nightly Playwright regression suite wired into Jenkins to cover those core operations automatically, across roughly four microservices shared by four-plus teams.',
     outcome: 'Manual testing still exists, but shrank significantly',
     stack: ['Playwright', 'Jenkins', 'Angular'],
-    detail: 'Manual testing didn’t go away entirely, but it’s no longer the default for core operations — Playwright catches those automatically now, so QA time goes toward the edge cases that actually need a human. Also modernized the frontend from Angular 16 to 19 and the backend from Spring Boot 2.7 to 3.3, which cut build time from 4m48s to 1m34s as a side effect.',
+    detail: 'Playwright runs regression checks for core operations overnight, leaving manual QA to focus on edge cases.',
   },
 ];
 
@@ -55,7 +55,7 @@ const experience = [
     years: 'DEC 2022 — NOW',
     company: 'Citi',
     role: 'Senior Software Engineer (AVP)',
-    copy: 'Building enterprise database-platform features, production LLM-assisted diagnostics, performance improvements, and workflow automation since December 2022.',
+    copy: 'Building and operating Citi’s internal MongoDB database platform, with work on reliability, performance and workflow automation. I also built a read-only LLM diagnostics agent in internal validation.',
   },
   {
     years: 'JUN 2021 — OCT 2022',
@@ -338,7 +338,6 @@ function HeroNetwork() {
 }
 
 const outcomeCharts = {
-  '02': { title: 'Peak JVM heap', before: '≈1.4 GB', after: '470 MB', ratio: 470 / 1400 },
 };
 
 function OutcomeChart({ caseId }) {
@@ -853,7 +852,7 @@ function App() {
               <em><span className="headline-line"><span>I like figuring</span></span><span className="headline-line"><span>things out.</span></span></em>
             </h1>
             <p className="hero-copy reveal reveal-3">
-              I build systems that help engineering teams ship faster. At Citi, I work on enterprise MongoDB DBaaS platforms and production LLM-assisted diagnostics. Outside work, I build AI applications and developer tools.
+              I build and operate Citi’s internal MongoDB database platform. I also built a read-only LLM diagnostics agent that is in internal validation. Outside work, I build AI applications and developer tools.
             </p>
             <p className="hero-stack reveal reveal-3">{['Java', 'Spring Boot', 'Angular', 'LLM applications', 'MCP', 'RAG'].map(name => <TechnologyLabel key={name} name={name} />)}</p>
             <div className="hero-actions reveal reveal-4">
@@ -920,7 +919,7 @@ function App() {
               <p className="kicker">Citi / Enterprise platforms &amp; GenAI</p>
               <h2 id="work-title">Selected work.</h2>
             </div>
-            <p>Production AI, database performance, and automation work on Citi’s internal MongoDB DBaaS platform.</p>
+            <p>Database performance, automation and an AI prototype for Citi’s internal MongoDB platform.</p>
           </div>
 
           <div className="case-grid">
