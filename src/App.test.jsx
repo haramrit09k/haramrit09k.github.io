@@ -54,7 +54,8 @@ afterEach(() => {
 it('renders the dual-track recruiter story and primary proof', () => {
   const view = renderPortfolio();
 
-  expect(view.textContent).toContain('I build systems that help engineering teams ship faster.');
+  expect(view.textContent).toContain('I build and operate Citi’s internal MongoDB database platform.');
+  expect(view.querySelector('#panel-01').textContent).toContain('in internal validation and is not deployed');
   expect(view.textContent).toContain('Software systems');
   expect(view.textContent).toContain('GenAI & applied ML');
   expect(view.textContent).toContain('Selected work.');
